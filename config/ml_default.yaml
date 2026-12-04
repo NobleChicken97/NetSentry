@@ -1,0 +1,15 @@
+# Reproducible defaults for the PHEME early-window experiments.
+# CLI flags may override these values for a particular run.
+early_window:
+  time_minutes: [30, 60, 120]
+  interaction_counts: [10, 25, 50]
+
+virality:
+  quantiles: [0.333, 0.667]
+
+tgn:
+  hidden_dim: 64
+  time_dim: 16
+  epochs: 5
+  learning_rate: 0.001
+  regression_weight: 0.1

@@ -1,0 +1,29 @@
+.git
+.venv
+.venv311
+__pycache__
+.pytest_cache
+.coverage
+htmlcov
+.env
+.env.*
+!.env.example
+data/pheme
+data/datasets
+data/heldout
+data/*.tar.bz2
+data/processed/*.pkl
+data/backfill_checkpoint.json
+# Ship the trained heads so a container run is model-backed, not heuristic-only.
+# Everything else under models/trained (e.g. rejected MT experiment artifacts) stays out.
+models/trained/*
+!models/trained/content_classifier.joblib
+!models/trained/virality_logistic.joblib
+qdrant_data
+postgres_data
+redis_data
+node_modules
+*.log
+*.tmp
+.vscode
+.idea

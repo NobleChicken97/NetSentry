@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netsentry"
+version = "0.1.0"
+description = "Temporal rumor and coordination detection experiments."
+requires-python = ">=3.11"
+dependencies = [
+	"PyYAML>=6.0",
+	"torch>=2.2.0",
+	"torch-geometric>=2.5.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+# Deliberately wider than ruff's factory default: this app is a service that
+# ingests untrusted text and ships to a container, so bugbear (B), simplify
+# (SIM), flake8-bandit (S), comprehension (C4) and return (RET) rules earn
+# their place. Keep this list green — a rule nobody can pass is a rule nobody
+# reads.
+select = ["E4", "E7", "E9", "F", "W", "B", "C4", "RET", "SIM", "S", "RUF100"]
+ignore = [
+	"E402",  # module-import-not-at-top: deliberate sys.path bootstrap in entrypoints
+	"B008",  # function-call-in-default-argument: required by the FastAPI Depends()/Query() idioms
+	"S101",  # assert: pytest is built on it
+	"S104",  # hardcoded-bind-all-interfaces: the container must listen on 0.0.0.0
+	"S301",  # pickle: deserialises model artefacts this repo trained itself
+	"S310",  # urlopen-audit: every request targets a fixed localhost/service URL
+	"S311",  # non-crypto random: sampling/demo data only, never secrets or tokens
+	"S603",  # subprocess-without-shell: fixed argv, no interpolated user input
+]

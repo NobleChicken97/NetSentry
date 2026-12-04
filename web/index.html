@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NetSentry | Public Site</title>
+<meta content="#f7f5ed" name="theme-color"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link crossorigin="" href="https://cdn.tailwindcss.com" rel="preconnect"/>
+<link href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container min-h-screen flex flex-col">
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-padding-section h-16 bg-background border-b-[1.5px] border-primary transition-colors duration-300">
+    <div class="flex items-center h-full">
+        <img src="assets/images/logo-mark.svg" alt="NetSentry Logo" class="h-10 w-auto mr-3 object-contain drop-shadow-md" />
+        <div class="font-nav-link text-nav-link font-bold tracking-tighter text-on-surface mr-8">NETSENTRY</div>
+        <nav class="hidden md:flex h-full">
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase bg-bg-sage text-primary font-bold border-l-[1.5px] border-primary transition-colors" href="/">CLAIMS</a>
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase text-on-surface-variant hover:bg-primary hover:text-on-primary border-l-[1.5px] border-transparent hover:border-primary transition-colors" href="/evaluator">BREAKDOWN</a>
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase text-on-surface-variant hover:bg-primary hover:text-on-primary border-l-[1.5px] border-transparent hover:border-primary transition-colors" href="/monitoring">MONITOR</a>
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase text-on-surface-variant hover:bg-primary hover:text-on-primary border-x-[1.5px] border-transparent hover:border-primary transition-colors" href="/soon">ARCHIVE</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-4 h-full py-3">
+        <div id="api-status" class="hidden md:flex font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-3 h-full items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+            <span id="api-status-text">LIVE_STATUS</span>
+        </div>
+        <button id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden flex items-center justify-center h-full aspect-square border-[1.5px] border-primary hover:bg-primary hover:text-on-primary transition-colors duration-150">
+            <span class="material-symbols-outlined" data-icon="menu">menu</span>
+        </button>
+    </div>
+</header>
+<!-- Mobile nav dropdown -->
+<nav id="mobile-nav" class="hidden fixed top-16 left-0 w-full z-40 bg-background border-b-[1.5px] border-primary md:hidden flex-col">
+    <a class="font-nav-link text-nav-link bg-bg-sage text-primary font-bold border-b-[1.5px] border-primary px-padding-section py-4" href="/">CLAIMS</a>
+    <a class="font-nav-link text-nav-link text-on-surface-variant border-b-[1.5px] border-transparent hover:border-primary hover:bg-primary hover:text-on-primary transition-colors duration-150 px-padding-section py-4" href="/evaluator">BREAKDOWN</a>
+    <a class="font-nav-link text-nav-link text-on-surface-variant border-b-[1.5px] border-transparent hover:border-primary hover:bg-primary hover:text-on-primary transition-colors duration-150 px-padding-section py-4" href="/monitoring">MONITOR</a>
+    <a class="font-nav-link text-nav-link text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors duration-150 px-padding-section py-4" href="/soon">ARCHIVE</a>
+</nav>
+
+<main class="pt-16 flex-grow flex flex-col">
+<!-- Hero Section -->
+<section class="relative border-b-[1.5px] border-primary min-h-[calc(100vh-64px)] flex flex-col bg-bg-stone overflow-hidden">
+    <!-- Anime Background -->
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(theme(colors.primary)_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+    <div id="hero-grid" class="absolute inset-0 z-0 grid grid-cols-12 grid-rows-6 gap-2 pointer-events-none p-4 opacity-40">
+        <!-- Javascript will populate squares here -->
+    </div>
+
+    <!-- Foreground -->
+    <div class="relative z-10 flex flex-col h-full flex-grow pointer-events-none">
+        <h1 class="font-display-xl-mobile md:font-display-xl text-[64px] md:text-[96px] lg:text-[120px] text-primary uppercase p-padding-section border-b-[1.5px] border-primary tracking-tighter leading-[0.85] m-0 pointer-events-auto">
+            NOT SURE IF SOMETHING YOU READ IS TRUE?
+        </h1>
+        
+        <div class="flex-grow p-padding-section flex flex-col justify-center items-center text-center pointer-events-auto">
+            
+            <div class="bg-secondary-container border-[1.5px] border-primary p-6 md:p-10 text-left relative overflow-hidden group mb-8 w-full max-w-4xl mx-auto shadow-[8px_8px_0_0_theme(colors.primary)]">
+                <div class="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.85,0,0.15,1)] z-0"></div>
+                <div class="relative z-10 group-hover:text-on-primary transition-colors duration-300">
+                    <div class="flex justify-between items-end mb-6">
+                        <label class="block font-label-mono text-label-mono uppercase text-primary group-hover:text-surface-variant" for="claim-input">INPUT_DATA_STREAM</label>
+                        <p class="hidden md:block font-label-mono text-xs uppercase text-primary/70 group-hover:text-surface-variant max-w-sm text-right leading-tight">
+                            // Paste a suspicious claim below to cross-reference against our extensive dataset of fact-checks and news sources.
+                        </p>
+                    </div>
+
+                    <textarea class="w-full bg-transparent border-[1.5px] border-primary p-6 text-xl md:text-2xl font-body-md text-primary focus:border-primary resize-none placeholder:text-primary/60 group-hover:border-surface group-hover:text-on-primary group-hover:placeholder:text-surface-variant transition-colors" id="claim-input" name="claim" autocomplete="off" placeholder="Paste a claim, headline, or WhatsApp forward here..." rows="3"></textarea>
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-center mt-6 gap-4">
+                        <div class="w-full md:w-auto flex items-center border-[1.5px] border-primary bg-background px-4 py-3 group-hover:border-surface group-hover:bg-surface-variant/20 transition-colors relative">
+                            <label class="font-label-mono text-label-mono uppercase text-primary group-hover:text-surface whitespace-nowrap mr-2" for="claim-lang">Lang_Target</label>
+                            <select id="claim-lang" name="lang" class="bg-background bg-none appearance-none font-label-mono text-label-mono text-center uppercase border-none px-2 py-0 cursor-pointer text-on-surface group-hover:text-surface text-lg pr-8">
+                                <option class="text-primary bg-surface text-center" value="en">ENGLISH_UK</option>
+                                <option class="text-primary bg-surface text-center" value="hi">HINDI_IN</option>
+                                <option class="text-primary bg-surface text-center" value="mr">MARATHI_IN</option>
+                            </select>
+                            <span class="material-symbols-outlined absolute right-4 text-primary group-hover:text-surface pointer-events-none text-[20px]">arrow_drop_down</span>
+                        </div>
+                        <button id="check-btn" class="w-full md:w-auto bg-primary text-on-primary font-nav-link text-nav-link text-xl uppercase px-12 py-5 border-[1.5px] border-primary hover:bg-bg-stone hover:text-primary transition-colors duration-150 group-hover:bg-surface group-hover:text-primary flex items-center justify-center gap-2">
+                            <span id="check-btn-text">VERIFY NOW</span>
+                            <span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="md:hidden mt-2 mb-6 font-label-mono text-xs uppercase text-primary/70 text-center max-w-sm px-4">
+                // Paste a suspicious claim above to cross-reference against our extensive dataset of fact-checks and news sources.
+            </p>
+
+            <div class="flex justify-between items-center w-full max-w-4xl mx-auto mt-4 pt-4">
+                <span class="font-label-mono text-label-mono uppercase opacity-70">SYS. VER 2.4</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Result Section -->
+<section id="result-section" class="border-b-[1.5px] border-primary hidden bg-surface-container-low">
+    <div class="px-padding-section py-12" id="result-container" aria-live="polite" role="status"></div>
+</section>
+<!-- Recently Processed Section -->
+<section class="border-b-[1.5px] border-primary">
+<div class="flex justify-between items-center border-b-[1.5px] border-primary px-padding-section py-4 bg-background">
+<h2 class="font-nav-link text-nav-link uppercase text-primary">RECENTLY_PROCESSED</h2>
+<div class="font-label-mono text-label-mono uppercase text-on-surface-variant flex gap-4">
+<span>LIVE_FEED</span>
+<span class="text-secondary-container animate-pulse">●</span>
+</div>
+</div>
+<div id="recent-list" class="grid grid-cols-1 md:grid-cols-3 divide-y-[1.5px] md:divide-y-0 md:divide-x-[1.5px] divide-primary bg-background">
+<!-- Card 1 -->
+<article class="group hover:bg-primary hover:text-on-primary transition-colors duration-300 flex flex-col h-full relative overflow-hidden">
+<div class="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-secondary-container opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition duration-300 ease-[cubic-bezier(0.85,0,0.15,1)] flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div class="p-6 flex-grow border-b-[1.5px] border-primary group-hover:border-surface transition-colors">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono uppercase px-2 py-1 bg-error/10 text-error border-[1.5px] border-error group-hover:bg-error group-hover:text-on-error">FAKE</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant">2H AGO</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile md:text-[32px] md:leading-tight text-primary uppercase group-hover:text-on-primary mb-4">
+                            VIRAL VIDEO CLAIMS NEW STRAIN OF VIRUS SPREADING THROUGH TAP WATER
+                        </h3>
+</div>
+<div class="px-6 py-3 flex justify-between items-center bg-surface-variant/50 group-hover:bg-surface/10 transition-colors">
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant">SYS_ID: #88492-F</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]" data-icon="visibility">visibility</span> VIEW_LOG
+                        </span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group hover:bg-primary hover:text-on-primary transition-colors duration-300 flex flex-col h-full relative overflow-hidden bg-bg-sage/10">
+<div class="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-secondary-container opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition duration-300 ease-[cubic-bezier(0.85,0,0.15,1)] flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div class="p-6 flex-grow border-b-[1.5px] border-primary group-hover:border-surface transition-colors">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono uppercase px-2 py-1 bg-bg-sage/20 text-bg-sage border-[1.5px] border-bg-sage group-hover:bg-bg-sage group-hover:text-on-primary">REAL</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant">5H AGO</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile md:text-[32px] md:leading-tight text-primary uppercase group-hover:text-on-primary mb-4">
+                            GOVERNMENT ANNOUNCES NEW SUBSIDY SCHEME FOR SOLAR PANEL INSTALLATIONS
+                        </h3>
+</div>
+<div class="px-6 py-3 flex justify-between items-center bg-surface-variant/50 group-hover:bg-surface/10 transition-colors">
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant">SYS_ID: #88491-T</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]" data-icon="visibility">visibility</span> VIEW_LOG
+                        </span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group hover:bg-primary hover:text-on-primary transition-colors duration-300 flex flex-col h-full relative overflow-hidden">
+<div class="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-secondary-container opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition duration-300 ease-[cubic-bezier(0.85,0,0.15,1)] flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<div class="p-6 flex-grow border-b-[1.5px] border-primary group-hover:border-surface transition-colors">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-mono text-label-mono uppercase px-2 py-1 bg-outline/10 text-outline border-[1.5px] border-outline group-hover:bg-surface group-hover:text-primary">UNVERIFIED</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant">12H AGO</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile md:text-[32px] md:leading-tight text-primary uppercase group-hover:text-on-primary mb-4">
+                            CELEBRITY SPOTTED WEARING CONTROVERSIAL POLITICAL SLOGAN T-SHIRT
+                        </h3>
+</div>
+<div class="px-6 py-3 flex justify-between items-center bg-surface-variant/50 group-hover:bg-surface/10 transition-colors">
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant">SYS_ID: #88490-U</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-surface-variant uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]" data-icon="visibility">visibility</span> VIEW_LOG
+                        </span>
+</div>
+</article>
+</div>
+<a class="border-t-[1.5px] border-primary p-4 flex justify-center bg-surface-container-low hover:bg-primary hover:text-on-primary transition-colors group cursor-pointer block" href="/monitoring">
+<span class="font-nav-link text-nav-link uppercase flex items-center gap-2">
+                    VIEW_ALL_RECORDS
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="east">east</span>
+</span>
+</a>
+</section>
+<!-- Verification Protocol Section -->
+<section class="border-b-[1.5px] border-primary bg-background">
+<div class="border-b-[1.5px] border-primary px-padding-section py-8 flex justify-between items-end">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary uppercase md:text-6xl max-w-2xl">VERIFICATION_PROTOCOL ARCHITECTURE</h2>
+<span class="hidden md:block font-label-mono text-label-mono uppercase text-on-surface-variant">SYS_VER: 2.4.1</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 divide-y-[1.5px] md:divide-y-0 md:divide-x-[1.5px] divide-primary">
+<!-- Protocol 01 -->
+<div class="p-padding-section flex flex-col hover:bg-surface-container transition-colors group">
+<div class="flex justify-between items-start mb-12">
+<span class="font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-2 py-1 bg-surface group-hover:bg-primary group-hover:text-on-primary transition-colors">PHASE_01</span>
+<span class="material-symbols-outlined text-2xl text-primary" data-icon="input">input</span>
+</div>
+<div class="mt-auto">
+<div class="font-stat-number text-stat-number text-primary/20 mb-4">01</div>
+<h3 class="font-nav-link text-nav-link text-primary uppercase mb-4 border-b-[1.5px] border-primary pb-2">DATA_INGESTION</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Raw claims are parsed, normalized, and stripped of extraneous metadata. Natural language processing models identify core assertions and named entities for subsequent querying.</p>
+</div>
+</div>
+<!-- Protocol 02 -->
+<div class="p-padding-section flex flex-col hover:bg-surface-container transition-colors group bg-bg-stone/20">
+<div class="flex justify-between items-start mb-12">
+<span class="font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-2 py-1 bg-surface group-hover:bg-primary group-hover:text-on-primary transition-colors">PHASE_02</span>
+<span class="material-symbols-outlined text-2xl text-primary" data-icon="account_tree">account_tree</span>
+</div>
+<div class="mt-auto">
+<div class="font-stat-number text-stat-number text-primary/20 mb-4">02</div>
+<h3 class="font-nav-link text-nav-link text-primary uppercase mb-4 border-b-[1.5px] border-primary pb-2">CROSS-REFERENCE</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Assertions are concurrently verified against established databases, peer-reviewed journals, official government portals, and trusted news API streams using semantic matching algorithms.</p>
+</div>
+</div>
+<!-- Protocol 03 -->
+<div class="p-padding-section flex flex-col hover:bg-surface-container transition-colors group">
+<div class="flex justify-between items-start mb-12">
+<span class="font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-2 py-1 bg-surface group-hover:bg-primary group-hover:text-on-primary transition-colors">PHASE_03</span>
+<span class="material-symbols-outlined text-2xl text-primary" data-icon="gavel">gavel</span>
+</div>
+<div class="mt-auto">
+<div class="font-stat-number text-stat-number text-primary/20 mb-4">03</div>
+<h3 class="font-nav-link text-nav-link text-primary uppercase mb-4 border-b-[1.5px] border-primary pb-2">VERDICT_GENERATION</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">A composite score determines the final assessment. A detailed breakdown is generated, providing sources and context, outputting a definitive 'Real', 'Likely False', or 'Unclear' badge.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-padding-section py-4 flex flex-col md:flex-row justify-between items-center gap-4 bg-background border-t-[1.5px] border-primary mt-auto">
+<div class="font-nav-link text-nav-link font-medium text-primary">SYS_LOG: NETSENTRY_INDIA_V2.0 // PROVENANCE_VERIFIED</div>
+<nav class="flex gap-6 items-center">
+<a class="font-label-mono text-label-mono uppercase text-on-primary-fixed-variant hover:text-secondary-container transition-colors hover:underline decoration-[1.5px] underline-offset-4" href="/soon">DATA_POLICIES</a>
+<a class="font-label-mono text-label-mono uppercase text-on-primary-fixed-variant hover:text-secondary-container transition-colors hover:underline decoration-[1.5px] underline-offset-4" href="/docs">API_DOCS</a>
+<a class="font-label-mono text-label-mono uppercase text-on-primary-fixed-variant hover:text-secondary-container transition-colors hover:underline decoration-[1.5px] underline-offset-4" href="/monitoring">NODE_STATUS</a>
+<a class="font-label-mono text-label-mono uppercase text-on-primary-fixed-variant hover:text-secondary-container transition-colors hover:underline decoration-[1.5px] underline-offset-4" href="/soon">FEEDBACK</a>
+</nav>
+</footer>
+<!-- FAB -->
+<button id="fab-search" aria-label="Focus the claim input" class="fixed right-12 bottom-32 w-[72px] h-[72px] bg-primary text-on-primary rounded-full flex items-center justify-center z-50 group transition-transform hover:scale-105 active:scale-95 shadow-none border-[1.5px] border-primary">
+<!-- Glow effect -->
+<div class="absolute inset-0 rounded-full bg-[radial-gradient(circle,theme(colors.bg-sage)_0%,transparent_70%)] opacity-0 group-hover:opacity-50 group-hover:bg-[radial-gradient(circle,theme(colors.secondary-container)_0%,transparent_70%)] transition duration-300 -z-10 scale-[1.5] blur-md"></div>
+<span class="material-symbols-outlined text-3xl" data-icon="search">search</span>
+</button>
+    <script src="assets/js/main.js"></script>
+</body></html>

@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, Arial, sans-serif;
+  background: #f7f5ed;
+  color: #10261f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: 0.65; }
+
+:focus-visible {
+  outline: 3px solid #d9893b;
+  outline-offset: 3px;
+}
+
+#mobile-nav:not(.hidden) { display: flex; }
+.mon-panel.hidden { display: none; }
+.mon-panel.flex { display: flex; }
+
+[data-verdict="FAKE"] { color: #b63c32; }
+[data-verdict="REAL"] { color: #315043; }
+[data-verdict="UNVERIFIED"] { color: #737d76; }
+
+.netsentry-result {
+  border: 1.5px solid #10261f;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: #ffffff;
+}
+.netsentry-result__label {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.55rem;
+  border: 1.5px solid currentColor;
+  font: 700 0.72rem/1.1 "Space Mono", monospace;
+  letter-spacing: 0.07em;
+}
+.netsentry-result__headline {
+  margin: 0 0 1rem;
+  font: 700 clamp(1.8rem, 4vw, 3.5rem)/0.9 Oswald, sans-serif;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.netsentry-result__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1px;
+  margin-top: 1.5rem;
+  background: #10261f;
+  border: 1.5px solid #10261f;
+}
+.netsentry-result__meta > div { padding: 0.75rem; background: #f7f5ed; }
+.netsentry-result__meta dt { font: 0.64rem/1.3 "Space Mono", monospace; color: #58645d; }
+.netsentry-result__meta dd { margin: 0.25rem 0 0; font: 700 1rem/1.2 "Space Mono", monospace; }
+.netsentry-error {
+  border: 1.5px solid #b63c32;
+  color: #b63c32;
+  padding: 1rem;
+  font: 0.8rem/1.5 "Space Mono", monospace;
+}
+
+input[type="range"] { accent-color: #10261f; }
+img[src$="logo-mark.svg"] { display: block; }
+
+#result-container,
+#virality-result,
+#mon-results { scroll-margin-top: 5rem; }
+
+#stat-total-facts, #stat-trust-orgs, #stat-live-sources, #stat-ingest-stream,
+#wt-content, #wt-source, #wt-temporal, #wt-cross,
+#virality-benchmark-rows span { font-variant-numeric: tabular-nums; }
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#mobile-nav { overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

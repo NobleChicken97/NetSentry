@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "model_name": "paraphrase-multilingual-MiniLM-L12-v2",
+  "train_rows": 32306,
+  "test_rows": 8077,
+  "eval_split": 0.2,
+  "accuracy": 0.9400767611737031,
+  "macro_f1": 0.9396727285476794,
+  "weighted_f1": 0.9400474214368661,
+  "per_label": {
+    "fake": {
+      "precision": 0.9408251900108577,
+      "recall": 0.9287245444801715,
+      "f1": 0.9347357065803668,
+      "support": 3732
+    },
+    "real": {
+      "precision": 0.9394491236057364,
+      "recall": 0.9498273878020713,
+      "f1": 0.944609750514992,
+      "support": 4345
+    }
+  }
+}

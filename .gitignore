@@ -1,0 +1,106 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+
+# Virtual environments
+.venv/
+.venv311/
+venv/
+env/
+ENV/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Test and coverage outputs
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+# scripts/qa probes write a findings file next to themselves
+scripts/qa/*_results.json
+.tox/
+.nox/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Project data, generated outputs, and archives
+data/*
+!data/processed/
+data/processed/*
+!data/processed/baseline_metrics.json
+!data/processed/temporal_benchmark.json
+!data/processed/content_classifier_metrics.json
+!data/processed/virality_benchmark.json
+data/pheme/
+qdrant_data/
+*.tar
+*.tar.gz
+*.tar.bz2
+*.zip
+*.pkl
+*.pickle
+models/trained/*
+!models/trained/virality_logistic.joblib
+!models/trained/content_classifier.joblib
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+tmp/
+temp/
+
+# IDE/editor local settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frontend dependencies
+node_modules/
+
+# Node/V8 heap dumps (multi-hundred-MB debug artifacts; never commit these)
+*.heapsnapshot
+graphify-out/cache/
+
+# Local agent/editor tool state (per-machine, not project source)
+.agents/
+.commandcode/
+.continue/
+.freebuff/
+.planning/
+
+# Personal job-search outreach tracking (not project source)
+OUTREACH_TRACKER.md
+outreach-tracker*.md
+
+# Local backups, recovery dumps, and tool state (per-machine, not project source)
+_backup/
+_recovered/
+.graymatter/
+.court/
+.opencode/
+.codegraph/
+
+# Local planning scratch notes (kept out of the shared repo)
+mig_plan.md
+next1.md
+next_2.md

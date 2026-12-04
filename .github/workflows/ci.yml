@@ -1,0 +1,159 @@
+name: CI
+
+# Gates, cheapest-first. Every job blocks a merge; `lint` is the fast gate the
+# others wait on, and `test`/`docker` must keep `needs: [lint]` exactly
+# (asserted by tests/test_ci_workflow.py).
+#
+#   lint     ruff (E4/E7/E9/F/W/B/C4/RET/SIM/S/RUF100)
+#   syntax   byte-compile every application module (catches broken syntax fast)
+#   security bandit at medium severity and above
+#   frontend node --check on the browser JS + the app's static DOM/asset contract
+#   test     full pytest suite on 3.11 and 3.12 with the 60% coverage gate
+#   docker   build the image, validate compose, and smoke the baked-in code
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Source trees that make up the running application. Kept in one place so the
+# syntax, security and docker jobs stay in step with each other.
+env:
+  APP_SOURCES: api config core db graph ml models nlp rag actors sources pipeline.py run.py
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Ruff
+        run: uvx ruff@0.17.0 check .
+
+  syntax:
+    name: Syntax (compileall)
+    runs-on: ubuntu-latest
+    needs: [lint]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Create the environment
+        run: uv venv --python 3.11
+      - name: Byte-compile every application module
+        run: .venv/bin/python -m compileall -q $APP_SOURCES
+
+  security:
+    name: Security (bandit)
+    runs-on: ubuntu-latest
+    needs: [lint]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Bandit at medium severity and above
+        # Skips are reviewed and intentional:
+        #   B104 binding 0.0.0.0 is required inside the demo container
+        #   B301/B403 pickle is only used on model artefacts we train ourselves
+        # bandit needs a 3.11 interpreter: on 3.12+ ast.Num is gone and it crashes.
+        run: |
+          uvx --python 3.11 bandit@1.8.6 -r $APP_SOURCES \
+            --skip B104,B301,B403 -ll
+
+  frontend:
+    name: Frontend contract
+    runs-on: ubuntu-latest
+    needs: [lint]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Parse the browser JavaScript
+        run: |
+          node --check web/assets/js/main.js
+          node --check web/assets/js/tailwind-config.js
+      - uses: astral-sh/setup-uv@v5
+      - name: Create the environment
+        run: uv venv --python 3.11
+      - name: Install the test runner only
+        # tests/test_frontend_static.py reads the HTML/JS on disk and the pure
+        # stdlib LANG_COVERAGE_MAP, so it needs no application dependencies.
+        run: uv pip install pytest
+      - name: DOM, asset and a11y contract tests
+        # --noconftest: tests/conftest.py imports the whole application stack and
+        # installs an autouse embedder fixture, which would drag torch into this
+        # otherwise dependency-free job. The contract tests use no fixtures.
+        run: .venv/bin/python -m pytest tests/test_frontend_static.py -q --noconftest -o addopts=""
+
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    needs: [lint]
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Create the environment
+        run: uv venv --python ${{ matrix.python-version }}
+      - name: Install the CPU torch wheel
+        run: uv pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+      - name: Install the project requirements
+        run: uv pip install -r requirements.txt
+      - name: Smoke test
+        run: .venv/bin/python -m pytest tests/smoke/ -q -o addopts=""
+      - name: Test suite with the coverage gate
+        # --strict-markers fails the build on a typo'd marker instead of silently
+        # deselecting the test that carries it.
+        run: |
+          .venv/bin/python -m pytest --strict-markers \
+            --cov=api --cov=config --cov=core --cov=db --cov=graph --cov=ml \
+            --cov=models --cov=nlp --cov=rag --cov=actors --cov=pipeline \
+            --cov=sources --cov-fail-under=60 --cov-report=xml --cov-report=term-missing \
+            tests/
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+        with:
+          files: coverage.xml
+          fail_ci_if_error: false
+
+  docker:
+    name: Docker (build + compose validation)
+    runs-on: ubuntu-latest
+    needs: [lint]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t netsentry:ci .
+      - name: Validate compose
+        run: docker compose config --quiet
+      - name: Verify the image ships the application source
+        run: |
+          docker run --rm --entrypoint python netsentry:ci \
+            -m compileall -q $APP_SOURCES
+      - name: Verify the image ships the frontend assets
+        run: |
+          docker run --rm --entrypoint sh netsentry:ci -c \
+            "test -f web/index.html && test -f web/evaluator.html \
+             && test -f web/monitoring.html && test -f web/soon.html \
+             && test -f web/assets/js/main.js \
+             && test -f web/assets/js/tailwind-config.js \
+             && test -f web/assets/css/style.css"

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSentry</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header><img src="icons/icon-32.png" alt="" width="20" height="20"><strong>NetSentry</strong><a href="#" id="open-options">Settings</a></header>
+  <label for="claim">Claim, headline or forward</label>
+  <textarea id="claim" rows="5" placeholder="Paste text, or select text on the page and open this popup…"></textarea>
+  <button id="check" type="button">Check claim</button>
+  <section id="result" hidden aria-live="polite"></section>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

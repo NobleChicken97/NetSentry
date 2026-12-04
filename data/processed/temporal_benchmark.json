@@ -1,0 +1,221 @@
+{
+  "status": "bounded_benchmark",
+  "config": {
+    "cache_path": "C:\\Users\\arpan.ARPAN\\Desktop\\projects\\capstone\\data\\processed\\pheme_cache.pkl",
+    "baseline_path": "C:\\Users\\arpan.ARPAN\\Desktop\\projects\\capstone\\data\\processed\\baseline_metrics.json",
+    "window_type": "time",
+    "window_value": 30,
+    "max_examples_per_split": 20,
+    "epochs": 1,
+    "device": "cpu"
+  },
+  "baseline": {
+    "available": true,
+    "results": [
+      {
+        "held_out_event": "charliehebdo",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 3723,
+        "test_count": 2079,
+        "metrics": {
+          "accuracy": 0.4973544973544973,
+          "macro_f1": 0.47683516492067063,
+          "mae": 1.712837286568149,
+          "ece": 0.06932920247532218
+        }
+      },
+      {
+        "held_out_event": "ferguson",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 4659,
+        "test_count": 1143,
+        "metrics": {
+          "accuracy": 0.5021872265966754,
+          "macro_f1": 0.48105550282379955,
+          "mae": 2.001190369555383,
+          "ece": 0.16525007877609707
+        }
+      },
+      {
+        "held_out_event": "germanwings-crash",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 5333,
+        "test_count": 469,
+        "metrics": {
+          "accuracy": 0.5863539445628998,
+          "macro_f1": 0.5370334136017283,
+          "mae": 1.2860277381408831,
+          "ece": 0.19242437168075882
+        }
+      },
+      {
+        "held_out_event": "ottawashooting",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 4912,
+        "test_count": 890,
+        "metrics": {
+          "accuracy": 0.5089887640449439,
+          "macro_f1": 0.4881994098502398,
+          "mae": 1.0477098049262525,
+          "ece": 0.08029925486625449
+        }
+      },
+      {
+        "held_out_event": "sydneysiege",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 4581,
+        "test_count": 1221,
+        "metrics": {
+          "accuracy": 0.4823914823914824,
+          "macro_f1": 0.4640471212053004,
+          "mae": 1.1550788151966933,
+          "ece": 0.07188059545596914
+        }
+      }
+    ],
+    "summary": {
+      "macro_f1": 0.4894341224803477,
+      "accuracy": 0.5154551829900997,
+      "mae": 1.4405688028774724,
+      "ece": 0.11583670065088034
+    }
+  },
+  "tgn": {
+    "source": "in-process bounded TGN training",
+    "results": [
+      {
+        "held_out_event": "charliehebdo",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 20,
+        "test_count": 20,
+        "metrics": {
+          "accuracy": 0.15,
+          "macro_f1": 0.1118421052631579,
+          "mae": 72.66309114098549,
+          "ece": 0.7609999060630799
+        }
+      },
+      {
+        "held_out_event": "ferguson",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 20,
+        "test_count": 20,
+        "metrics": {
+          "accuracy": 0.4,
+          "macro_f1": 0.2607407407407408,
+          "mae": 8.591769629903137,
+          "ece": 0.5298409640789032
+        }
+      },
+      {
+        "held_out_event": "germanwings-crash",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 20,
+        "test_count": 20,
+        "metrics": {
+          "accuracy": 0.3,
+          "macro_f1": 0.17391304347826086,
+          "mae": 1487.360425400734,
+          "ece": 0.6851397067308426
+        }
+      },
+      {
+        "held_out_event": "ottawashooting",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 20,
+        "test_count": 20,
+        "metrics": {
+          "accuracy": 0.35,
+          "macro_f1": 0.32380952380952377,
+          "mae": 696.32099224329,
+          "ece": 0.6154963165521623
+        }
+      },
+      {
+        "held_out_event": "sydneysiege",
+        "window_type": "time",
+        "window_value": 30,
+        "train_count": 20,
+        "test_count": 20,
+        "metrics": {
+          "accuracy": 0.05,
+          "macro_f1": 0.03174603174603175,
+          "mae": 55.56502256393433,
+          "ece": 0.9231197208166121
+        }
+      }
+    ],
+    "summary": {
+      "macro_f1": 0.18041028900754302,
+      "accuracy": 0.25000000000000006,
+      "mae": 464.10026019576935,
+      "ece": 0.70291932284832
+    }
+  },
+  "heuristic": {
+    "window_type": "time",
+    "window_value": 30,
+    "max_examples_per_split": 20,
+    "splits": [
+      {
+        "held_out_event": "charliehebdo",
+        "example_count": 20,
+        "mean_risk_by_class": {
+          "0": 0.08422988281168432,
+          "1": 0.12362794755667367,
+          "2": 0.2069689208578965
+        }
+      },
+      {
+        "held_out_event": "ferguson",
+        "example_count": 20,
+        "mean_risk_by_class": {
+          "0": 0.11893156168405117,
+          "1": 0.1290845983852198,
+          "2": 0.2563367208291554
+        }
+      },
+      {
+        "held_out_event": "germanwings-crash",
+        "example_count": 20,
+        "mean_risk_by_class": {
+          "0": 0.22907845993076875,
+          "1": 0.08616738580296156,
+          "2": 0.18114819084605616
+        }
+      },
+      {
+        "held_out_event": "ottawashooting",
+        "example_count": 20,
+        "mean_risk_by_class": {
+          "0": 0.09227062629852864,
+          "1": 0.08361869056535551,
+          "2": 0.1870885543394352
+        }
+      },
+      {
+        "held_out_event": "sydneysiege",
+        "example_count": 20,
+        "mean_risk_by_class": {
+          "0": 0.07293577949298358,
+          "1": 0.14163478826418185,
+          "2": 0.265758849629841
+        }
+      }
+    ],
+    "note": "Risk is a ranking signal, not a calibrated class probability."
+  },
+  "limitations": [
+    "The TGN smoke run is capped per LOEO split and is not a final model claim.",
+    "The production heuristic emits a risk score, not a calibrated class probability."
+  ]
+}

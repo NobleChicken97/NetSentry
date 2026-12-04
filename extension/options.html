@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSentry options</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <h1>NetSentry settings</h1>
+  <label for="apiBase">API address</label>
+  <input id="apiBase" type="text" inputmode="url" placeholder="http://localhost:8000" autocomplete="off">
+  <label for="apiKey">API key</label>
+  <input id="apiKey" type="password" autocomplete="off">
+  <p class="hint">Run the server with <code>python run.py --seed-demo</code>. The default development key is <code>demo-key-2026</code>.
+     Selections are sent only to the address above — nowhere else.</p>
+  <button id="save" type="button">Save</button>
+  <button id="test" type="button">Test connection</button>
+  <p id="status" role="status"></p>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

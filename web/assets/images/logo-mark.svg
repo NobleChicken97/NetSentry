@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">NetSentry mark</title>
+  <desc id="desc">A geometric shield with a signal pulse</desc>
+  <path fill="#10261f" d="M32 3 57 12v17c0 15-9.7 26.8-25 32C16.7 55.8 7 44 7 29V12L32 3Z"/>
+  <path fill="#f7f5ed" d="M14 27h9l4-8 7 22 5-14h11v6H43l-8 20-8-23-1 3H14v-6Z"/>
+  <circle cx="32" cy="12" r="3" fill="#d9893b"/>
+</svg>
