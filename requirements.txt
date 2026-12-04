@@ -34,6 +34,9 @@ neo4j>=5.0
 # both Python 3.11 and 3.12. 0.164.0 + starlette 1.10.0 is the locally verified combo.
 fastapi==0.164.0
 starlette==1.10.0
+# Pulled in transitively; 1.46.0 changed get_logger() to one positional argument,
+# which breaks FastAPI's telemetry path. 1.45.2 is the verified version.
+opentelemetry-api==1.45.2
 uvicorn[standard]>=0.29
 slowapi>=0.1
 
