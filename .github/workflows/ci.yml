@@ -52,6 +52,8 @@ jobs:
         run: uv venv --python 3.11
       - name: Byte-compile every application module
         run: .venv/bin/python -m compileall -q $APP_SOURCES
+      - name: Byte-compile the research scripts
+        run: .venv/bin/python -m compileall -q scripts
 
   security:
     name: Security (bandit)
