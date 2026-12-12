@@ -177,6 +177,7 @@ Authenticated endpoints require `X-API-Key: <API_MASTER_KEY>`. Interactive OpenA
 | POST | `/v1/feedback` | yes | Record an analyst label, confidence, evidence opened, and time. |
 | GET | `/v1/feedback/stats` | yes | Feedback counts by label and language. |
 | GET | `/v1/feedback/export` | yes | Recent feedback rows for calibration and HITL analysis. |
+| GET | `/v1/calibration/report` | yes | Latest calibration report (ECE, Brier, AURC, conformal coverage). |
 
 Example:
 
