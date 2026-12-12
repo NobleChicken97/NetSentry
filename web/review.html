@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NetSentry - Analyst Review</title>
+<meta content="#f7f5ed" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Oswald:wght@400;500;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="" href="https://cdn.tailwindcss.com" rel="preconnect"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/js/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-background text-primary font-body-md flex min-h-screen selection:bg-secondary-container selection:text-on-secondary-container">
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-padding-section h-16 bg-background border-b-[1.5px] border-primary transition-colors duration-300">
+    <div class="flex items-center h-full">
+        <img src="assets/images/logo-mark.svg" alt="NetSentry Logo" class="h-10 w-auto mr-3 object-contain drop-shadow-md" />
+        <div class="font-nav-link text-nav-link font-bold tracking-tighter text-on-surface mr-8">NETSENTRY</div>
+        <nav class="hidden md:flex h-full">
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase text-on-surface-variant hover:bg-primary hover:text-on-primary border-l-[1.5px] border-transparent hover:border-primary transition-colors" href="/">CLAIMS</a>
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase text-on-surface-variant hover:bg-primary hover:text-on-primary border-l-[1.5px] border-transparent hover:border-primary transition-colors" href="/evaluator">BREAKDOWN</a>
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase text-on-surface-variant hover:bg-primary hover:text-on-primary border-l-[1.5px] border-transparent hover:border-primary transition-colors" href="/monitoring">MONITOR</a>
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase bg-bg-sage text-primary font-bold border-l-[1.5px] border-primary transition-colors" href="/review">REVIEW</a>
+            <a class="h-full px-6 flex items-center font-nav-link text-nav-link uppercase text-on-surface-variant hover:bg-primary hover:text-on-primary border-x-[1.5px] border-transparent hover:border-primary transition-colors" href="/soon">ARCHIVE</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-4 h-full py-3">
+        <div class="hidden md:flex font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-3 h-full items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+            <span>ANALYST_LOOP</span>
+        </div>
+    </div>
+</header>
+
+<main class="pt-16 flex-1 flex flex-col min-h-[calc(100vh-4rem)] bg-background relative z-0">
+<section class="px-margin-page py-8 max-w-5xl mx-auto w-full">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b-[1.5px] border-primary pb-4">
+        <div>
+            <span class="font-label-mono text-label-mono uppercase bg-primary text-on-primary px-2 py-0.5">REVIEW_QUEUE</span>
+            <h1 class="text-3xl md:text-4xl font-bold uppercase tracking-tight mt-2">Analyst review</h1>
+            <p class="text-on-surface-variant mt-1">Check the machine verdict, open the evidence, and record your decision.</p>
+        </div>
+        <div class="flex flex-wrap items-end gap-3">
+            <div>
+                <label class="font-label-mono text-label-mono uppercase text-on-surface-variant block" for="apiKey">API key</label>
+                <input id="apiKey" type="password" value="demo-key-2026" autocomplete="off" class="border-[1.5px] border-primary bg-background px-2 py-1 w-44" />
+            </div>
+            <button id="loadQueue" type="button" class="font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-3 py-2 hover:bg-primary hover:text-on-primary transition-colors">Load queue</button>
+            <button id="exportFeedback" type="button" class="font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-3 py-2 hover:bg-primary hover:text-on-primary transition-colors">Export JSON</button>
+            <span id="queueStatus" class="font-label-mono text-label-mono uppercase text-on-surface-variant" role="status"></span>
+        </div>
+    </div>
+
+    <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3 my-5"></div>
+    <div id="reviewCard" class="border-[1.5px] border-primary bg-surface-container-lowest p-5 min-h-[220px]"></div>
+    <p id="reviewStatus" class="font-label-mono text-label-mono uppercase text-on-surface-variant mt-3" role="status"></p>
+</section>
+</main>
+
+<script src="assets/js/review.js" type="module"></script>
+</body></html>

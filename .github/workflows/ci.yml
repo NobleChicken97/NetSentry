@@ -12,7 +12,7 @@ name: CI
 #   docker   build the image, validate compose, and smoke the baked-in code
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "dev"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -84,6 +84,7 @@ jobs:
         run: |
           node --check web/assets/js/main.js
           node --check web/assets/js/tailwind-config.js
+          node --check web/assets/js/review.js
       - uses: astral-sh/setup-uv@v5
       - name: Create the environment
         run: uv venv --python 3.11

@@ -103,3 +103,27 @@ class ApiKeyRow(Base):
 
 # Composite index for the top-N query: label + final_score ordering
 Index("ix_results_label_score", DetectionResultRow.label, DetectionResultRow.final_score.desc())
+
+
+class FeedbackRow(Base):
+    """Analyst feedback on a machine verdict.
+
+    One row per review action. This is the data-collection surface for the
+    calibration and human-in-the-loop work: the machine label, the analyst
+    label, self-rated confidence, which evidence cards were opened, and the
+    time taken are all recorded together.
+    """
+    __tablename__ = "feedback"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    claim_id: Mapped[str] = mapped_column(String(64), index=True)
+    headline: Mapped[str | None] = mapped_column(Text, nullable=True)
+    machine_label: Mapped[str] = mapped_column(String(16))
+    analyst_label: Mapped[str] = mapped_column(String(16))
+    confidence: Mapped[int | None] = mapped_column(Integer, nullable=True)   # 1-5 self-rated
+    language: Mapped[str | None] = mapped_column(String(8), nullable=True, index=True)
+    evidence_opened: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON list
+    seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    comment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    analyst_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)

@@ -173,6 +173,10 @@ Authenticated endpoints require `X-API-Key: <API_MASTER_KEY>`. Interactive OpenA
 | POST | `/v1/ingest/replay` | yes | Replay a scenario end to end. |
 | POST | `/v1/ingest/reset` | yes | Clear the in-memory demo timeline. |
 | GET | `/v1/ingest/sources` | yes | Valid source keys. |
+| GET | `/review` | no | Analyst review queue. |
+| POST | `/v1/feedback` | yes | Record an analyst label, confidence, evidence opened, and time. |
+| GET | `/v1/feedback/stats` | yes | Feedback counts by label and language. |
+| GET | `/v1/feedback/export` | yes | Recent feedback rows for calibration and HITL analysis. |
 
 Example:
 
@@ -182,6 +186,17 @@ curl -s http://localhost:8000/v1/check \
   -H "X-API-Key: demo-key-2026" \
   -d '{"text":"A viral post claims the RBI has demonetised 2000 rupee notes."}'
 ```
+
+## Analyst review loop
+
+Open `/review` after starting the API. The page loads `/v1/stories/top`, shows the machine verdict and source evidence, and records an analyst label, confidence, comment, and time. Feedback is stored in the `feedback` table (or the in-memory fallback when Postgres is unavailable) and can be exported for calibration:
+
+```bash
+curl -s http://localhost:8000/v1/feedback/export?limit=1000 \
+  -H "X-API-Key: demo-key-2026"
+```
+
+The feedback loop is the data-collection surface for calibration and human-in-the-loop evaluation; it does not change the verdict path.
 
 ## Browser extension
 
@@ -207,7 +222,7 @@ python -m pytest tests/ -q
 python -m pytest tests/smoke/ -q
 ```
 
-The tracked suite contains 499 tests and passes locally (499 passed, 0 failed). The suite runs without network access: external services are mocked and embeddings are replaced with deterministic vectors. CI enforces six gates on every push to `main` and every pull request:
+The tracked suite contains the original 499 tests plus the feedback, calibration, and review-page contract tests. The suite runs without network access: external services are mocked and embeddings are replaced with deterministic vectors. CI enforces six gates on every push to `main` or `dev` and every pull request:
 
 | Job | Check |
 |---|---|
@@ -249,3 +264,10 @@ NetSentry was built as an academic capstone project (CPG 2026-321) at Thapar Ins
 ## License
 
 No license file is included. The code is published for review and academic evaluation; all rights reserved.
+
+## Author
+
+- **Author:** Arpan Goyal
+- **LinkedIn:** https://www.linkedin.com/in/arpangoyal97/
+- **GitHub:** https://github.com/NobleChicken97
+- **Email:** arpangoyal2005@Gmail.com

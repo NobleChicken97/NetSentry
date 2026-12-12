@@ -14,11 +14,11 @@ import logging
 from datetime import datetime, timezone
 from typing import Optional
 
-from sqlalchemy import select, update
+from sqlalchemy import select, update, func
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from config.settings import DATABASE_URL
-from db.models import Base, DetectionResultRow, NewsItemRow
+from db.models import Base, DetectionResultRow, FeedbackRow, NewsItemRow
 from models.detector import DetectionResult
 from sources.fetcher import NewsItem
 
@@ -39,6 +39,7 @@ class PostgresStore:
         # In-memory mirror — fallback when Postgres is down
         self._mem_results: dict[str, DetectionResult] = {}
         self._mem_pending: dict[str, datetime] = {}
+        self._mem_feedback: list[dict] = []
 
     # ------------------------------------------------------------------
     # Lifecycle
@@ -228,6 +229,92 @@ class PostgresStore:
                 for cid, ts in self._mem_pending.items()
                 if cid in self._mem_results
             ]
+
+    # ------------------------------------------------------------------
+    # Analyst feedback
+    # ------------------------------------------------------------------
+
+    async def save_feedback(self, payload: dict) -> int:
+        """Persist one analyst feedback row. Returns the row id (0 in degraded mode)."""
+        self._mem_feedback.append(dict(payload))
+        if not self._available:
+            return 0
+        try:
+            async with self._session_factory() as session:
+                row = FeedbackRow(**payload)
+                session.add(row)
+                await session.commit()
+                await session.refresh(row)
+                return int(row.id)
+        except Exception as exc:
+            logger.warning("save_feedback DB write failed (%s); in-memory only", exc)
+            return 0
+
+    async def feedback_stats(self) -> dict:
+        """Counts for the analyst review dashboard. Never raises."""
+        if not self._available:
+            from collections import Counter
+            rows = self._mem_feedback
+            return {
+                "total": len(rows),
+                "by_analyst_label": dict(Counter(r.get("analyst_label") for r in rows)),
+                "by_machine_label": dict(Counter(r.get("machine_label") for r in rows)),
+                "by_language": dict(Counter(r.get("language") for r in rows)),
+            }
+        try:
+            async with self._session_factory() as session:
+                total = await session.scalar(select(func.count()).select_from(FeedbackRow))
+                by_analyst = dict((await session.execute(
+                    select(FeedbackRow.analyst_label, func.count()).group_by(FeedbackRow.analyst_label)
+                )).all())
+                by_machine = dict((await session.execute(
+                    select(FeedbackRow.machine_label, func.count()).group_by(FeedbackRow.machine_label)
+                )).all())
+                by_language = dict((await session.execute(
+                    select(FeedbackRow.language, func.count()).group_by(FeedbackRow.language)
+                )).all())
+            return {
+                "total": int(total or 0),
+                "by_analyst_label": by_analyst,
+                "by_machine_label": by_machine,
+                "by_language": by_language,
+            }
+        except Exception as exc:
+            logger.warning("feedback_stats DB read failed (%s)", exc)
+            return {"total": 0, "by_analyst_label": {}, "by_machine_label": {}, "by_language": {}}
+
+    async def get_feedback(self, limit: int = 1000) -> list[dict]:
+        """Return the most recent feedback rows, newest first. Never raises."""
+        if not self._available:
+            return [dict(row) for row in self._mem_feedback[-limit:]]
+        try:
+            async with self._session_factory() as session:
+                statement = (
+                    select(FeedbackRow)
+                    .order_by(FeedbackRow.created_at.desc())
+                    .limit(limit)
+                )
+                rows = (await session.execute(statement)).scalars().all()
+            return [
+                {
+                    "id": row.id,
+                    "claim_id": row.claim_id,
+                    "headline": row.headline,
+                    "machine_label": row.machine_label,
+                    "analyst_label": row.analyst_label,
+                    "confidence": row.confidence,
+                    "language": row.language,
+                    "evidence_opened": row.evidence_opened,
+                    "seconds": row.seconds,
+                    "comment": row.comment,
+                    "analyst_id": row.analyst_id,
+                    "created_at": row.created_at.isoformat() if row.created_at else None,
+                }
+                for row in rows
+            ]
+        except Exception as exc:
+            logger.warning("get_feedback DB read failed (%s)", exc)
+            return []
 
     # ------------------------------------------------------------------
     # Mapping

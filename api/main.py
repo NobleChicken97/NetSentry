@@ -27,6 +27,7 @@ from api.middleware import auth as auth_mw
 from api.middleware import ratelimit as ratelimit_mw
 from api.middleware.audit_log import AuditLogMiddleware
 from api.routes import check as check_routes
+from api.routes import feedback as feedback_routes
 from api.routes import ingest as ingest_routes
 from api.routes import stats as stats_routes
 from api.routes import stories as stories_routes
@@ -82,6 +83,7 @@ app.add_middleware(AuditLogMiddleware)
 
 app.include_router(stories_routes.router)
 app.include_router(check_routes.router)
+app.include_router(feedback_routes.router)
 app.include_router(stats_routes.router)
 app.include_router(virality_routes.router)
 app.include_router(ingest_routes.router)
@@ -106,6 +108,12 @@ async def evaluator():
 async def monitoring():
     """Live monitoring dashboard for feeds."""
     return FileResponse(FRONTEND_DIST / "monitoring.html")
+
+
+@app.get("/review", include_in_schema=False)
+async def review():
+    """Analyst review queue: label machine verdicts and record feedback."""
+    return FileResponse(FRONTEND_DIST / "review.html")
 
 
 @app.get("/soon", include_in_schema=False)
