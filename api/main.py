@@ -31,6 +31,7 @@ from api.routes import calibration as calibration_routes
 from api.routes import feedback as feedback_routes
 from api.routes import ingest as ingest_routes
 from api.routes import retrieval as retrieval_routes
+from api.routes import review as review_routes
 from api.routes import stats as stats_routes
 from api.routes import stories as stories_routes
 from api.routes import virality as virality_routes
@@ -53,6 +54,7 @@ async def lifespan(app: FastAPI):
     auth_mw.set_store(store)
     ratelimit_mw.set_cache(cache)
     stories_routes.set_backends(store, cache)
+    review_routes.set_store(store)
     logger.info(
         "API started (postgres=%s, redis=%s)",
         "up" if store.available else "degraded",
@@ -88,6 +90,7 @@ app.include_router(check_routes.router)
 app.include_router(calibration_routes.router)
 app.include_router(feedback_routes.router)
 app.include_router(retrieval_routes.router)
+app.include_router(review_routes.router)
 app.include_router(stats_routes.router)
 app.include_router(virality_routes.router)
 app.include_router(ingest_routes.router)

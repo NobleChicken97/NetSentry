@@ -167,7 +167,7 @@ async function loadQueue() {
   setStatus("");
   $("queueStatus").textContent = "LOADING";
   try {
-    const response = await fetch("/v1/stories/top?n=20", { headers: headers() });
+    const response = await fetch("/v1/review/queue?limit=20", { headers: headers() });
     if (!response.ok) {
       const body = await response.text();
       throw new Error(`Queue failed (${response.status}): ${body.slice(0, 120)}`);
@@ -202,6 +202,9 @@ function renderCard() {
   top.append(el("span", "font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-2 py-0.5", `CONF: ${Number(story.confidence ?? 0).toFixed(2)}`));
   top.append(el("span", "font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-2 py-0.5", `LANG: ${story.language || "?"}`));
   top.append(el("span", "font-label-mono text-label-mono uppercase text-on-surface-variant", `${index + 1} / ${queue.length}`));
+  if (story.review_reason) {
+    top.append(el("span", "font-label-mono text-label-mono uppercase border-[1.5px] border-primary px-2 py-0.5", `REVIEW: ${story.review_reason}`));
+  }
   card.append(top);
 
   card.append(el("h2", "text-xl md:text-2xl font-bold leading-snug mb-2", story.headline || "(untitled claim)"));
