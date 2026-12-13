@@ -40,39 +40,56 @@ function labelClass(label) {
   return "bg-amber-100 text-amber-900 border-amber-800";
 }
 
+function renderCalibration(panel, data, title, note) {
+  panel.replaceChildren();
+  panel.append(el("div", "font-label-mono text-label-mono uppercase bg-primary text-on-primary px-2 py-0.5 inline-block mb-3", title));
+  const grid = el("div", "grid grid-cols-2 md:grid-cols-4 gap-3");
+  const metrics = [
+    ["ECE", data.ece, 3],
+    ["Brier", data.brier, 3],
+    ["AURC", data.aurc, 3],
+    ["Conformal coverage", data.conformal_coverage, 3],
+    ["Mean set size", data.mean_set_size, 2],
+    ["Abstain rate", data.abstain_rate, 3],
+    ["Rows", data.test_rows ?? data.n, 0],
+    ["Folds", data.folds, 0],
+  ];
+  for (const [label, value, digits] of metrics) {
+    if (value === undefined || value === null) continue;
+    const cell = el("div", "border-[1.5px] border-primary bg-background p-3");
+    cell.append(el("div", "font-label-mono text-label-mono uppercase text-on-surface-variant", label));
+    cell.append(el("div", "text-xl font-bold", Number(value).toFixed(digits)));
+    grid.append(cell);
+  }
+  panel.append(grid);
+  if (note) panel.append(el("p", "text-sm text-on-surface-variant mt-3", note));
+}
+
 async function loadCalibrationReport() {
   const panel = $("calibrationPanel");
   try {
     const response = await fetch("/v1/calibration/report", { headers: headers() });
     if (!response.ok) {
-      panel.replaceChildren(
-        el("p", "font-label-mono text-label-mono uppercase text-on-surface-variant",
-          "No calibration report yet. Run scripts/fit_calibrator.py.")
-      );
+      panel.replaceChildren(el("p", "font-label-mono text-label-mono uppercase text-on-surface-variant", "No pipeline calibration report yet. Run scripts/fit_calibrator.py."));
       return;
     }
     const data = await response.json();
-    panel.replaceChildren();
-    panel.append(el("div", "font-label-mono text-label-mono uppercase bg-primary text-on-primary px-2 py-0.5 inline-block mb-3", "CALIBRATION_REPORT"));
-    const grid = el("div", "grid grid-cols-2 md:grid-cols-4 gap-3");
-    const metrics = [
-      ["ECE", data.ece, 3],
-      ["Brier", data.brier, 3],
-      ["AURC", data.aurc, 3],
-      ["Conformal coverage", data.conformal_coverage, 3],
-      ["Mean set size", data.mean_set_size, 2],
-      ["Abstain rate", data.abstain_rate, 3],
-      ["Rows", data.n, 0],
-      ["Folds", data.folds, 0],
-    ];
-    for (const [label, value, digits] of metrics) {
-      const cell = el("div", "border-[1.5px] border-primary bg-background p-3");
-      cell.append(el("div", "font-label-mono text-label-mono uppercase text-on-surface-variant", label));
-      cell.append(el("div", "text-xl font-bold", value === undefined || value === null ? "—" : Number(value).toFixed(digits)));
-      grid.append(cell);
+    renderCalibration(panel, data, "PIPELINE_DEMO_CALIBRATION", "Small-sample demo calibration; replace with a held-out benchmark before trusting.");
+  } catch (error) {
+    panel.replaceChildren(el("p", "text-on-surface-variant", String(error)));
+  }
+}
+
+async function loadContentCalibrationReport() {
+  const panel = $("contentCalibrationPanel");
+  try {
+    const response = await fetch("/v1/calibration/content", { headers: headers() });
+    if (!response.ok) {
+      panel.replaceChildren(el("p", "font-label-mono text-label-mono uppercase text-on-surface-variant", "No content calibration report yet. Run scripts/evaluate_content_calibration.py."));
+      return;
     }
-    panel.append(grid);
-    panel.append(el("p", "text-sm text-on-surface-variant mt-3", "Small-sample demo calibration; replace with a held-out benchmark before trusting."));
+    const data = await response.json();
+    renderCalibration(panel, data, "CONTENT_CLASSIFIER_CALIBRATION", "Held-out content-classifier split; binary scores mapped to the product classes. UNVERIFIED is structurally zero here.");
   } catch (error) {
     panel.replaceChildren(el("p", "text-on-surface-variant", String(error)));
   }
@@ -284,4 +301,5 @@ async function saveFeedback() {
 $("loadQueue").addEventListener("click", loadQueue);
 $("exportFeedback").addEventListener("click", exportFeedback);
 loadCalibrationReport();
+loadContentCalibrationReport();
 loadStats();

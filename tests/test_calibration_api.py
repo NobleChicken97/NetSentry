@@ -51,3 +51,23 @@ def test_calibration_report_returns_json(client, monkeypatch, tmp_path):
     assert response.status_code == 200, response.text
     assert response.json()["ece"] == 0.251
     assert response.json()["n"] == 50
+
+
+def test_content_calibration_missing_returns_404(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(
+        calibration_routes, "CONTENT_REPORT_PATH", tmp_path / "missing.json"
+    )
+    response = client.get("/v1/calibration/content", headers=HEADERS)
+    assert response.status_code == 404
+
+
+def test_content_calibration_returns_json(client, monkeypatch, tmp_path):
+    report = {"n": 8077, "ece": 0.030, "conformal_coverage": 0.943}
+    path = tmp_path / "content_calibration_report.json"
+    path.write_text(json.dumps(report), encoding="utf-8")
+    monkeypatch.setattr(calibration_routes, "CONTENT_REPORT_PATH", path)
+
+    response = client.get("/v1/calibration/content", headers=HEADERS)
+    assert response.status_code == 200, response.text
+    assert response.json()["n"] == 8077
+    assert response.json()["ece"] == 0.030
