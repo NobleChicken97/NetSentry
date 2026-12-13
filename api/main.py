@@ -30,6 +30,7 @@ from api.routes import check as check_routes
 from api.routes import calibration as calibration_routes
 from api.routes import feedback as feedback_routes
 from api.routes import ingest as ingest_routes
+from api.routes import retrieval as retrieval_routes
 from api.routes import stats as stats_routes
 from api.routes import stories as stories_routes
 from api.routes import virality as virality_routes
@@ -86,6 +87,7 @@ app.include_router(stories_routes.router)
 app.include_router(check_routes.router)
 app.include_router(calibration_routes.router)
 app.include_router(feedback_routes.router)
+app.include_router(retrieval_routes.router)
 app.include_router(stats_routes.router)
 app.include_router(virality_routes.router)
 app.include_router(ingest_routes.router)

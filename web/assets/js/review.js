@@ -95,6 +95,50 @@ async function loadContentCalibrationReport() {
   }
 }
 
+async function loadRetrievalReport() {
+  const panel = $("retrievalPanel");
+  try {
+    const response = await fetch("/v1/retrieval/report", { headers: headers() });
+    if (!response.ok) {
+      panel.replaceChildren(el("p", "font-label-mono text-label-mono uppercase text-on-surface-variant", "No retrieval report yet. Run scripts/evaluate_retrieval.py."));
+      return;
+    }
+    const data = await response.json();
+    panel.replaceChildren();
+    panel.append(el("div", "font-label-mono text-label-mono uppercase bg-primary text-on-primary px-2 py-0.5 inline-block mb-3", "RETRIEVAL_PROBE"));
+    const grid = el("div", "grid grid-cols-1 md:grid-cols-2 gap-3");
+    for (const [name, model] of Object.entries(data.models || {})) {
+      const card = el("div", "border-[1.5px] border-primary bg-background p-3");
+      card.append(el("div", "font-label-mono text-label-mono uppercase mb-2", name));
+      if (model.error) {
+        card.append(el("p", "text-on-surface-variant", model.error));
+        grid.append(card);
+        continue;
+      }
+      const overall = model.overall || {};
+      const rows = [
+        ["Recall@1", overall["recall@1"]],
+        ["Recall@5", overall["recall@5"]],
+        ["MRR", overall.mrr],
+        ["Tamil recall@1", model.by_language?.ta?.["recall@1"]],
+        ["Telugu recall@1", model.by_language?.te?.["recall@1"]],
+      ];
+      for (const [label, value] of rows) {
+        if (value === undefined || value === null) continue;
+        const row = el("div", "flex justify-between gap-3 text-sm");
+        row.append(el("span", "text-on-surface-variant", label));
+        row.append(el("span", "font-bold", Number(value).toFixed(3)));
+        card.append(row);
+      }
+      grid.append(card);
+    }
+    panel.append(grid);
+    panel.append(el("p", "text-sm text-on-surface-variant mt-3", `Probe: ${data.n_queries} queries / ${data.n_candidates} candidates. MiniLM is the shipped encoder; e5-small is a migration candidate, not a default switch.`));
+  } catch (error) {
+    panel.replaceChildren(el("p", "text-on-surface-variant", String(error)));
+  }
+}
+
 async function loadStats() {
   try {
     const response = await fetch("/v1/feedback/stats", { headers: headers() });
@@ -302,4 +346,5 @@ $("loadQueue").addEventListener("click", loadQueue);
 $("exportFeedback").addEventListener("click", exportFeedback);
 loadCalibrationReport();
 loadContentCalibrationReport();
+loadRetrievalReport();
 loadStats();
