@@ -239,6 +239,14 @@ The tracked suite contains the original 499 tests plus the feedback, calibration
 | `test` | full pytest suite on Python 3.11 and 3.12 with a 60% coverage gate |
 | `docker` | image build, Compose validation, and baked-in asset checks |
 
+## Performance
+
+Warm `/v1/check` on the CPU demo with retrieval disabled, 20 sequential requests: **34.8 ms mean, 42.1 ms p95, 28.7 requests/s**. The first request includes the embedding-model load.
+
+```bash
+python scripts/benchmark_latency.py --base-url http://localhost:8000 --requests 20
+```
+
 ## Research and evaluation
 
 `ml/` contains the temporal-graph research path: PHEME loading, early-window truncation, leave-one-event-out splits, a TGN encoder, virality heads, and evaluation metrics. The committed files under `data/processed/` are the benchmark outputs for the baseline, temporal, content-classifier, and virality experiments.
