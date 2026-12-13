@@ -28,6 +28,7 @@ from api.middleware import ratelimit as ratelimit_mw
 from api.middleware.audit_log import AuditLogMiddleware
 from api.routes import check as check_routes
 from api.routes import calibration as calibration_routes
+from api.routes import coverage as coverage_routes
 from api.routes import feedback as feedback_routes
 from api.routes import ingest as ingest_routes
 from api.routes import retrieval as retrieval_routes
@@ -88,6 +89,7 @@ app.add_middleware(AuditLogMiddleware)
 app.include_router(stories_routes.router)
 app.include_router(check_routes.router)
 app.include_router(calibration_routes.router)
+app.include_router(coverage_routes.router)
 app.include_router(feedback_routes.router)
 app.include_router(retrieval_routes.router)
 app.include_router(review_routes.router)

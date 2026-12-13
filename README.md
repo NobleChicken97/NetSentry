@@ -182,6 +182,7 @@ Authenticated endpoints require `X-API-Key: <API_MASTER_KEY>`. Interactive OpenA
 | GET | `/v1/calibration/fusion` | yes | Group-held-out fusion calibration report. |
 | GET | `/v1/retrieval/report` | yes | Encoder-comparison retrieval report. |
 | GET | `/v1/review/queue` | yes | Uncertainty-ranked analyst review queue. |
+| GET | `/v1/coverage` | yes | Per-language coverage, probe recall, and KB size. |
 
 Example:
 

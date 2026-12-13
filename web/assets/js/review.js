@@ -139,6 +139,43 @@ async function loadRetrievalReport() {
   }
 }
 
+async function loadCoverageReport() {
+  const panel = $("coveragePanel");
+  try {
+    const response = await fetch("/v1/coverage", { headers: headers() });
+    if (!response.ok) {
+      panel.replaceChildren(el("p", "font-label-mono text-label-mono uppercase text-on-surface-variant", "No coverage report available."));
+      return;
+    }
+    const data = await response.json();
+    panel.replaceChildren();
+    panel.append(el("div", "font-label-mono text-label-mono uppercase bg-primary text-on-primary px-2 py-0.5 inline-block mb-3", "LANGUAGE_COVERAGE"));
+    const table = el("table", "w-full text-sm border-collapse");
+    const head = el("thead");
+    const headRow = el("tr");
+    for (const title of ["Language", "Tier", "MiniLM r@1", "e5-small r@1"]) {
+      headRow.append(el("th", "text-left font-label-mono text-label-mono uppercase border-b-[1.5px] border-primary px-2 py-1", title));
+    }
+    head.append(headRow);
+    table.append(head);
+    const body = el("tbody");
+    const format = (value) => value === undefined || value === null ? "—" : Number(value).toFixed(3);
+    for (const language of data.languages || []) {
+      const row = el("tr", "border-b border-primary/20");
+      row.append(el("td", "px-2 py-1 font-bold", language.code));
+      row.append(el("td", "px-2 py-1", language.coverage));
+      row.append(el("td", "px-2 py-1", format(language.probe?.MiniLM)));
+      row.append(el("td", "px-2 py-1", format(language.probe?.["e5-small"])));
+      body.append(row);
+    }
+    table.append(body);
+    panel.append(table);
+    panel.append(el("p", "text-sm text-on-surface-variant mt-3", `KB points: ${data.kb_count ?? "unavailable"} · probe recall@1 over 236 queries / 50 candidates.`));
+  } catch (error) {
+    panel.replaceChildren(el("p", "text-on-surface-variant", String(error)));
+  }
+}
+
 async function loadStats() {
   try {
     const response = await fetch("/v1/feedback/stats", { headers: headers() });
@@ -350,4 +387,5 @@ $("exportFeedback").addEventListener("click", exportFeedback);
 loadCalibrationReport();
 loadContentCalibrationReport();
 loadRetrievalReport();
+loadCoverageReport();
 loadStats();
