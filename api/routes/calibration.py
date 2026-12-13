@@ -25,6 +25,12 @@ CONTENT_REPORT_PATH = Path(
         "data/processed/content_calibration_report.json",
     )
 )
+FUSION_REPORT_PATH = Path(
+    os.getenv(
+        "FUSION_CALIBRATION_REPORT_PATH",
+        "data/processed/fusion_calibration_report.json",
+    )
+)
 
 
 def _read_report(path: Path, missing_detail: str) -> dict:
@@ -51,4 +57,13 @@ async def content_calibration_report(key=Depends(rate_limited_key)):
     return _read_report(
         CONTENT_REPORT_PATH,
         "No content calibration report; run scripts/evaluate_content_calibration.py",
+    )
+
+
+@router.get("/fusion")
+async def fusion_calibration_report(key=Depends(rate_limited_key)):
+    """Return the group-held-out fusion calibration report, or 404."""
+    return _read_report(
+        FUSION_REPORT_PATH,
+        "No fusion calibration report; run scripts/evaluate_fusion_calibration.py",
     )

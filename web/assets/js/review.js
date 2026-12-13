@@ -68,13 +68,13 @@ function renderCalibration(panel, data, title, note) {
 async function loadCalibrationReport() {
   const panel = $("calibrationPanel");
   try {
-    const response = await fetch("/v1/calibration/report", { headers: headers() });
+    const response = await fetch("/v1/calibration/fusion", { headers: headers() });
     if (!response.ok) {
-      panel.replaceChildren(el("p", "font-label-mono text-label-mono uppercase text-on-surface-variant", "No pipeline calibration report yet. Run scripts/fit_calibrator.py."));
+      panel.replaceChildren(el("p", "font-label-mono text-label-mono uppercase text-on-surface-variant", "No fusion calibration report yet. Run scripts/evaluate_fusion_calibration.py."));
       return;
     }
     const data = await response.json();
-    renderCalibration(panel, data, "PIPELINE_DEMO_CALIBRATION", "Small-sample demo calibration; replace with a held-out benchmark before trusting.");
+    renderCalibration(panel, data, "FUSION_CALIBRATION", "Group-held-out by story on 194 variants; the report is not a held-out newsroom benchmark.");
   } catch (error) {
     panel.replaceChildren(el("p", "text-on-surface-variant", String(error)));
   }
