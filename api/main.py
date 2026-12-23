@@ -107,6 +107,12 @@ async def index():
     return FileResponse(FRONTEND_DIST / "index.html")
 
 
+@app.get("/robots.txt", include_in_schema=False)
+async def robots_txt():
+    """Crawler policy for the public site."""
+    return FileResponse(FRONTEND_DIST / "robots.txt", media_type="text/plain")
+
+
 @app.get("/evaluator", include_in_schema=False)
 async def evaluator():
     """Technical/debug view — same API, full score breakdowns, reachable by URL only."""

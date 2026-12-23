@@ -52,3 +52,16 @@ class TestStaticPages:
             assert response.status_code == 200, path
             assert expected_kind in response.headers["content-type"], path
             assert response.content, path
+
+    def test_robots_txt_served(self):
+        resp = client.get("/robots.txt")
+        assert resp.status_code == 200
+        assert resp.headers["content-type"].startswith("text/plain")
+        for agent in (
+            "ClaudeBot",
+            "Claude-Web",
+            "Claude-User",
+            "Claude-SearchBot",
+            "anthropic-ai",
+        ):
+            assert f"User-agent: {agent}" in resp.text
