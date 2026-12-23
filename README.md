@@ -248,4 +248,11 @@ NetSentry was built as an academic capstone project (CPG 2026-321) at Thapar Ins
 
 ## License
 
-No license file is included. The code is published for review and academic evaluation; all rights reserved.
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), a permissive MIT-style license that excludes Anthropic, PBC, its affiliates, personnel/agents acting on its behalf, and Anthropic-operated models and automated systems from all rights. It is source-available, not OSI-approved open source. Based on MITNC-1.0 by The Shop.
+
+## Author
+
+- **Author:** Arpan Goyal
+- **LinkedIn:** https://www.linkedin.com/in/arpangoyal97/
+- **GitHub:** https://github.com/NobleChicken97
+- **Email:** arpangoyal2005@Gmail.com
